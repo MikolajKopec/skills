@@ -59,6 +59,32 @@ CapCut: zamknij CapCuta, skopiuj cały folder `-capcut` do folderu projektów Ca
 
 Oś czasu wskazuje na oryginalny plik wideo, więc nie przenoś go przed importem. Skill nie dodaje napisów, muzyki ani efektów.
 
+### Audio
+
+Głos i dźwięk.
+
+**Model-invoked**
+
+- **[voice-clone-prep](./skills/audio/voice-clone-prep/SKILL.md)**: Z nagrań, które już masz, robi materiał do klonu głosu w ElevenLabs. Wycina „yyy”, falstarty, powtórzone take'i i długie pauzy, odrzuca przestery i fragmenty z szumem albo muzyką, wyrównuje poziom do zaleceń ElevenLabs i oddaje MP3 do Instant albo Professional Voice Clone.
+
+#### voice-clone-prep
+
+Wymagania:
+
+- Python 3.9 lub nowszy,
+- FFmpeg w PATH (z enkoderem MP3, standardowe paczki go mają): Windows `winget install Gyan.FFmpeg`, macOS `brew install ffmpeg`, Linux `sudo apt install ffmpeg`,
+- `python -m pip install faster-whisper`,
+- opcjonalnie karta NVIDIA: `python -m pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"`. Bez tego działa na procesorze, wolniej.
+
+Użycie: w Claude Code napisz np. „Przygotuj materiał do klonu głosu PVC z nagrań w folderze nagrania/”. Wejście to dowolne pliki audio i wideo albo foldery. Nagrania muszą zawierać tylko Twój głos, najlepiej z tego samego mikrofonu i pokoju. Skill transkrybuje je z czasem każdego słowa, wybiera czyste fragmenty, skleja je z krótkimi pauzami z tła tego samego nagrania i ustawia poziom na ok. -20 dB RMS z true peakiem poniżej -3 dB.
+
+| Tryb | Co dostajesz |
+|---|---|
+| `ivc` | `ivc.mp3`, ok. 2 min z najlepszych fragmentów (Instant Voice Clone) |
+| `pvc` | `pvc-01.mp3`, `pvc-02.mp3`... po maks. 30 min, wszystko, co czyste (Professional Voice Clone potrzebuje min. 30 min) |
+
+Do tego `report.md` (łączny czas, poziomy każdego pliku, ile odrzucono i dlaczego) i `*-map.tsv` (skąd jest każdy fragment). Skill niczego nie wysyła do ElevenLabs.
+
 ### Web
 
 Strony internetowe.
@@ -116,5 +142,7 @@ Practical Claude Code skills for creators, shipped as one self-updating plugin. 
 ```
 
 **[cut-takes](./skills/video/cut-takes/SKILL.md)** (video) cuts retakes, false starts and long pauses out of a raw talking-head recording and exports an editable timeline: `.fcpxml` (Final Cut Pro, DaVinci Resolve), `.xml` (Premiere Pro, DaVinci Resolve), `.edl` (CMX 3600), a CapCut desktop project folder (quit CapCut, copy the `-capcut` folder into CapCut's projects folder, `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft` on Windows or `~/Movies/CapCut/User Data/Projects/com.lveditor.draft` on macOS, then restart CapCut) and optionally an `.mp4`. Any language, script optional, CPU or NVIDIA GPU. Requires Python 3.9+, FFmpeg on PATH and `pip install faster-whisper`. MIT licensed.
+
+**[voice-clone-prep](./skills/audio/voice-clone-prep/SKILL.md)** (audio) turns recordings you already have into training audio for an ElevenLabs voice clone. It transcribes them with word timestamps, cuts out fillers, false starts, retakes and long pauses, rejects clipped, noisy or off-level parts, joins the rest with short room-tone pauses, levels it to about -20 dB RMS with true peak below -3 dB and writes MP3 192 kb/s: one ~2 min file for Instant Voice Clone or 30-minute files for Professional Voice Clone, plus a report. Any language, CPU or NVIDIA GPU, nothing is uploaded. Requires Python 3.9+, FFmpeg on PATH and `pip install faster-whisper`.
 
 **[iterate-with-review](./skills/web/iterate-with-review/SKILL.md)** (web) improves a website in autonomous rounds. Each round the agent analyzes the page, makes changes and takes desktop and mobile screenshots; then reviewer subagents playing personas fitted to the site (the audience it speaks to and someone who influences the decision, e.g. an investor) judge the screenshots with fresh eyes, without seeing the plan, the code or earlier reviews. The agent accepts or rejects every note with a reason, and the accepted notes drive the next round. Everything lands in `.iterations/` with a before/after summary; in a git repo each round is a plain commit, never pushed. Needs the site's source code; the bundled screenshot script needs Python 3.9+ and Playwright (`pip install playwright`, `python -m playwright install chromium`).

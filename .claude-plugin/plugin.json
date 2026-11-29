@@ -1,7 +1,7 @@
 {
   "name": "mikolajkopec-skills",
-  "version": "0.2.0",
-  "description": "Mikołaj Kopeć's practical skills for creators. Video: cut retakes, false starts and long pauses out of a talking-head recording and export an editable timeline for DaVinci Resolve, Premiere Pro and Final Cut Pro, plus an optional MP4. Web: improve a website in autonomous rounds reviewed by persona subagents.",
+  "version": "0.3.0",
+  "description": "Mikołaj Kopeć's practical skills for creators. Video: cut retakes, false starts and long pauses out of a talking-head recording and export an editable timeline for DaVinci Resolve, Premiere Pro and Final Cut Pro, plus an optional MP4. Audio: prepare clean training audio for an ElevenLabs voice clone (IVC or PVC) from existing recordings. Web: improve a website in autonomous rounds reviewed by persona subagents.",
   "author": {
     "name": "Mikołaj Kopeć",
     "url": "https://github.com/MikolajKopec"
@@ -23,10 +23,14 @@
     "landing-page",
     "design-review",
     "personas",
-    "subagents"
+    "subagents",
+    "audio",
+    "voice-cloning",
+    "elevenlabs"
   ],
   "skills": [
     "./skills/video/cut-takes",
+    "./skills/audio/voice-clone-prep",
     "./skills/web/iterate-with-review"
   ]
 }
