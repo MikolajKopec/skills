@@ -1,6 +1,6 @@
 {
   "name": "mikolajkopec-skills",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Mikołaj Kopeć's practical skills for creators. Video: cut retakes, false starts and long pauses out of a talking-head recording and export an editable timeline for DaVinci Resolve, Premiere Pro and Final Cut Pro, plus an optional MP4. Audio: prepare clean training audio for an ElevenLabs voice clone (IVC or PVC) from existing recordings. Web: improve a website in autonomous rounds reviewed by persona subagents. Hermes: skills for Hermes Agent, e.g. work an IMAP inbox with the himalaya v3 CLI (read, file into folders, save reply drafts, scheduled triage with a summary, learning style and filing rules from the user's corrections), never sending or deleting mail; also installable in Hermes Agent.",
   "author": {
     "name": "Mikołaj Kopeć",
