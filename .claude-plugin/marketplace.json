@@ -9,7 +9,7 @@
     {
       "name": "mikolajkopec-skills",
       "source": "./",
-      "description": "Practical skills for creators: cut retakes, false starts and long pauses out of a talking-head recording and export an editable timeline for DaVinci Resolve, Premiere Pro and Final Cut Pro; prepare clean training audio for an ElevenLabs voice clone from existing recordings; improve a website in autonomous rounds reviewed by persona subagents.",
+      "description": "Practical skills for creators: cut retakes, false starts and long pauses out of a talking-head recording and export an editable timeline for DaVinci Resolve, Premiere Pro and Final Cut Pro; prepare clean training audio for an ElevenLabs voice clone from existing recordings; improve a website in autonomous rounds reviewed by persona subagents; work an IMAP inbox with the himalaya v3 CLI: read, file into folders and save reply drafts, never send.",
       "category": "productivity",
       "keywords": [
         "video",
@@ -24,7 +24,11 @@
         "design-review",
         "audio",
         "voice-cloning",
-        "elevenlabs"
+        "elevenlabs",
+        "email",
+        "imap",
+        "himalaya",
+        "hermes"
       ]
     }
   ]

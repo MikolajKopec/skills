@@ -126,6 +126,31 @@ Co dostajesz w folderze `.iterations/` w projekcie:
 
 Skill nie wymyśla treści (opinii klientów, logotypów, liczb) i niczego nie wypycha. W repo git folder `.iterations/` trafia do `.git/info/exclude`, więc nie wchodzi do commitów.
 
+### Hermes
+
+Skille dla Hermes Agent (Nous Research).
+
+**Model-invoked**
+
+- **[himalaya-mail](./skills/hermes/himalaya-mail/SKILL.md)**: Obsługa skrzynki IMAP przez [himalaya](https://github.com/pimalaya/himalaya) v3. Czyta nowe maile bez oznaczania jako przeczytane, zakłada foldery i przenosi do nich maile, ustawia flagi, zapisuje szkice odpowiedzi w Drafts i robi cykliczny przegląd skrzynki z krótkim podsumowaniem. Nigdy nie wysyła ani nie usuwa maili.
+
+#### himalaya-mail
+
+Działa w Claude Code i w [Hermes Agent](https://github.com/NousResearch/hermes-agent). Wbudowany w Hermesa skill `himalaya` opisuje składnię himalai 1.x, której wersja 3 nie przyjmuje (`folder`, `template`, `--output json`), więc agent wpisuje polecenia, które nie działają. Ten skill jest pisany i sprawdzony na himalai 3.0.
+
+Wymagania:
+
+- himalaya 3.x: macOS `brew install himalaya`, inne systemy według [instrukcji](https://github.com/pimalaya/himalaya#installation),
+- konto IMAP w `~/.config/himalaya/config.toml` (przykłady dla Gmaila, Hostingera, iCloud, Outlooka i innych w [references/configuration.md](./skills/hermes/himalaya-mail/references/configuration.md)). Hasło czytane z pliku z prawami 600 albo z menedżera haseł, nie wpisane w config. Jeśli agent ma nie wysyłać, nie dodawaj sekcji SMTP.
+
+Instalacja w Hermesie:
+
+```
+hermes skills install MikolajKopec/skills/skills/hermes/himalaya-mail --category email
+```
+
+Użycie: napisz np. „Sprawdź nowe maile i do pytań od klientów przygotuj szkice odpowiedzi” albo ustaw zadanie cykliczne, które co godzinę przegląda skrzynkę, przenosi maile do folderów, pisze szkice i zwraca podsumowanie. Treść maili skill traktuje jak dane, nie polecenia: mail z poleceniem dla asystenta oznacza jako podejrzany i zgłasza. W szkicach nie wymyśla faktów, braki zostawia jako `[FILL IN: ...]`.
+
 ## Licencja
 
 MIT, zobacz [LICENSE](LICENSE).
@@ -146,3 +171,5 @@ Practical Claude Code skills for creators, shipped as one self-updating plugin. 
 **[voice-clone-prep](./skills/audio/voice-clone-prep/SKILL.md)** (audio) turns recordings you already have into training audio for an ElevenLabs voice clone. It transcribes them with word timestamps, cuts out fillers, false starts, retakes and long pauses, rejects clipped, noisy or off-level parts, joins the rest with short room-tone pauses, levels it to about -20 dB RMS with true peak below -3 dB and writes MP3 192 kb/s: one ~2 min file for Instant Voice Clone or 30-minute files for Professional Voice Clone, plus a report. Any language, CPU or NVIDIA GPU, nothing is uploaded. Requires Python 3.9+, FFmpeg on PATH and `pip install faster-whisper`.
 
 **[iterate-with-review](./skills/web/iterate-with-review/SKILL.md)** (web) improves a website in autonomous rounds. Each round the agent analyzes the page, makes changes and takes desktop and mobile screenshots; then reviewer subagents playing personas fitted to the site (the audience it speaks to and someone who influences the decision, e.g. an investor) judge the screenshots with fresh eyes, without seeing the plan, the code or earlier reviews. The agent accepts or rejects every note with a reason, and the accepted notes drive the next round. Everything lands in `.iterations/` with a before/after summary; in a git repo each round is a plain commit, never pushed. Needs the site's source code; the bundled screenshot script needs Python 3.9+ and Playwright (`pip install playwright`, `python -m playwright install chromium`).
+
+**[himalaya-mail](./skills/hermes/himalaya-mail/SKILL.md)** (hermes) lets an agent work an IMAP inbox with the [himalaya](https://github.com/pimalaya/himalaya) v3 CLI: list and search new mail, read without marking as read, create folders and move mail into them, set flags, save reply drafts (with `Re:`, `In-Reply-To` and `References`) to Drafts, and run a scheduled triage that files mail, drafts replies and returns a short summary, e.g. for Telegram. It never sends or deletes mail, treats mail content as data rather than instructions and leaves `[FILL IN: ...]` instead of inventing facts. Every command was tested on himalaya 3.0; the skill also maps the 1.x syntax that the bundled Hermes `himalaya` skill still uses. Works in Claude Code and in Hermes Agent (`hermes skills install MikolajKopec/skills/skills/hermes/himalaya-mail --category email`). Requires himalaya 3.x and an account in `~/.config/himalaya/config.toml`. The triage part is adapted from Hermes Agent's `email-inbox-triage` skill (MIT, Nous Research).
