@@ -2,6 +2,8 @@
 
 File: `~/.config/himalaya/config.toml` (also read: `$XDG_CONFIG_HOME/himalaya/config.toml`, `~/.himalayarc`; override with `-c <path>`, repeat `-c` to merge files). There is no setup wizard in 3.x: one `[accounts.<name>]` table per account. Full list of keys: `config.sample.toml` in the pimalaya/himalaya repo.
 
+Install: macOS `brew install himalaya`; Linux without sudo `curl -sSL https://raw.githubusercontent.com/pimalaya/himalaya/master/install.sh | PREFIX=~/.local sh` (then log in again so `~/.local/bin` is on PATH). `himalaya --version` must say v3.x.
+
 Never put the password in the file (`password.raw`). Use `password.command`, which prints the password.
 
 ## Read-only agent mailbox (IMAP, no SMTP)
